@@ -1,11 +1,11 @@
 const pool = require('../config/db');
 const { actualizarCampos } = require('./updateFields');
 
-const COLUMNAS_ESCRIBIBLES = ['sku', 'nombre', 'descripcion', 'talla', 'precio', 'stock', 'categoria_id'];
+const COLUMNAS_ESCRIBIBLES = ['sku', 'nombre', 'descripcion', 'talla', 'precio', 'stock', 'categoria_id', 'imagen'];
 
 const CONSULTA_PRODUCTOS = `
   SELECT productos.id, productos.sku, productos.nombre, productos.descripcion,
-         productos.talla, productos.precio, productos.stock,
+         productos.talla, productos.precio, productos.stock, productos.imagen,
          productos.categoria_id, categorias.nombre AS categoria
   FROM productos
   INNER JOIN categorias ON categorias.id = productos.categoria_id
@@ -44,9 +44,9 @@ async function buscarPorId(id) {
 
 async function crear(datos) {
   const [resultado] = await pool.query(
-    `INSERT INTO productos (sku, nombre, descripcion, talla, precio, stock, categoria_id)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
-    [datos.sku, datos.nombre, datos.descripcion, datos.talla, datos.precio, datos.stock, datos.categoria_id]
+    `INSERT INTO productos (sku, nombre, descripcion, talla, precio, stock, categoria_id, imagen)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    [datos.sku, datos.nombre, datos.descripcion, datos.talla, datos.precio, datos.stock, datos.categoria_id, datos.imagen]
   );
   return resultado.insertId;
 }

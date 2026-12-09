@@ -8,7 +8,8 @@ const usuarios = require('./controllers/users');
 const auth = require('./controllers/auth');
 const { paginaDocs, especificacionOpenApi } = require('./docs/swagger');
 
-// Quien puede leer (GET) y quien puede escribir (POST, PUT, PATCH, DELETE)
+// Quien puede leer (GET) y quien puede escribir (POST, PUT, PATCH)
+// Eliminar (DELETE) es siempre solo para el admin, ver rutasCrud
 const CATALOGO = { lectura: 'publico', escritura: 'admin' };
 const INTERNO = { lectura: 'autenticado', escritura: 'admin' };
 const SOLO_ADMIN = { lectura: 'admin', escritura: 'admin' };
@@ -21,7 +22,8 @@ function rutasCrud(recurso, controlador, acceso) {
     { metodo: 'POST', ruta: '/api/' + recurso, manejador: controlador.crear, acceso: acceso.escritura },
     { metodo: 'PUT', ruta: '/api/' + recurso + '/:id', manejador: controlador.reemplazar, acceso: acceso.escritura },
     { metodo: 'PATCH', ruta: '/api/' + recurso + '/:id', manejador: controlador.actualizar, acceso: acceso.escritura },
-    { metodo: 'DELETE', ruta: '/api/' + recurso + '/:id', manejador: controlador.eliminar, acceso: acceso.escritura },
+    // Eliminar: solo el admin
+    { metodo: 'DELETE', ruta: '/api/' + recurso + '/:id', manejador: controlador.eliminar, acceso: 'admin' },
   ];
 }
 

@@ -14,6 +14,7 @@ const reglas = {
   estado: { tipo: 'texto', obligatorio: false, obligatorioPut: true, max: 15, valoresPermitidos: ESTADOS },
   fecha_adquisicion: { tipo: 'fecha', obligatorio: false, permiteNull: true },
   ubicacion: { tipo: 'texto', obligatorio: false, max: 80, permiteNull: true },
+  imagen: { tipo: 'texto', obligatorio: false, max: 500, permiteNull: true, patron: /^https?:\/\/\S+$/ },
 };
 
 function leerFiltros(consulta) {

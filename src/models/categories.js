@@ -1,22 +1,23 @@
 const pool = require('../config/db');
 const { actualizarCampos } = require('./updateFields');
 
-const COLUMNAS_ESCRIBIBLES = ['nombre', 'descripcion'];
+const COLUMNAS_ESCRIBIBLES = ['nombre', 'descripcion', 'imagen'];
 
 async function listar() {
-  const [filas] = await pool.query('SELECT id, nombre, descripcion FROM categorias ORDER BY id');
+  const [filas] = await pool.query('SELECT id, nombre, descripcion, imagen FROM categorias ORDER BY id');
   return filas;
 }
 
 async function buscarPorId(id) {
-  const [filas] = await pool.query('SELECT id, nombre, descripcion FROM categorias WHERE id = ?', [id]);
+  const [filas] = await pool.query('SELECT id, nombre, descripcion, imagen FROM categorias WHERE id = ?', [id]);
   return filas[0] || null;
 }
 
 async function crear(datos) {
-  const [resultado] = await pool.query('INSERT INTO categorias (nombre, descripcion) VALUES (?, ?)', [
+  const [resultado] = await pool.query('INSERT INTO categorias (nombre, descripcion, imagen) VALUES (?, ?, ?)', [
     datos.nombre,
     datos.descripcion,
+    datos.imagen,
   ]);
   return resultado.insertId;
 }

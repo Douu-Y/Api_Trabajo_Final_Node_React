@@ -14,6 +14,7 @@ const reglas = {
   precio: { tipo: 'entero', obligatorio: true, minimo: 0 }, // pesos COP
   stock: { tipo: 'entero', obligatorio: true, minimo: 0 },
   categoria_id: { tipo: 'entero', obligatorio: true, minimo: 1 },
+  imagen: { tipo: 'texto', obligatorio: false, max: 500, permiteNull: true, patron: /^https?:\/\/\S+$/ },
 };
 
 // La categoria debe existir (si no, 400)
